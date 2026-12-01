@@ -59,6 +59,11 @@ const ACCEPTED_EXTENSIONS = [
 
 const PHOTO_VIDEO_ACCEPT = 'image/*,video/*';
 
+const FOLDER_INPUT_ATTRS = {
+  webkitdirectory: '',
+  directory: '',
+} as Record<string, string>;
+
 const SECONDARY_ACCEPT = [
   '.zip',
   'application/zip',
@@ -343,9 +348,7 @@ export function DropZone({
         id="cleanshot-upload-folder"
         ref={folderInputRef}
         type="file"
-        // @ts-expect-error webkitdirectory is supported in Chromium/WebKit
-        webkitdirectory=""
-        directory=""
+        {...FOLDER_INPUT_ATTRS}
         multiple
         onClick={(e) => e.stopPropagation()}
         onChange={handleFileInputChange}
